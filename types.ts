@@ -21,7 +21,7 @@ export interface Task {
   id: string;
   title: string;
   description: string;
-  status: string; 
+  status: string;
   priority: Priority;
   category: string;
   project: string;
@@ -40,6 +40,8 @@ export interface Project {
   createdAt: number;
   taskCount?: number; // Optional helper for UI
   color?: string;
+  isShared?: boolean;
+  permissions?: 'owner' | 'editor' | 'view';
 }
 
 export type SortOption = 'date' | 'priority' | 'category' | 'status' | 'dueDate' | 'none';
@@ -50,3 +52,26 @@ export interface PriorityColor {
 }
 
 export type PrioritySettings = Record<Priority, PriorityColor>;
+
+export interface ChatMessage {
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  error?: boolean;
+  hidden?: boolean;
+  isSystemSummary?: boolean;
+}
+
+export interface ProjectContext {
+  projectId: string;
+  projectName: string;
+  tasks: Task[];
+  columns: Column[];
+}
+
+export interface User {
+  id: number | string;
+  username: string;
+  email?: string;
+  token?: string;
+  isGuest?: boolean;
+}

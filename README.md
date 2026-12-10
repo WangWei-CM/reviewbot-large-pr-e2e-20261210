@@ -1,161 +1,118 @@
-
-<img width="1500" height="900" alt="Koge Kanban Thumbnail" src="https://github.com/user-attachments/assets/5a7e69bc-0358-46d3-bdae-e85461daa030" />
+![](https://koge-kanban.vercel.app/media/koge-kanban.png)
 
 # Koge Kanban
 
-A streamlined Kanban board featuring drag-and-drop management, table views, and project organization. This application requires a local MariaDB server for data persistence.
+Koge Kanban is a trello alternatives, fast, secure, and AI-powered task manager. It blends personal privacy with smart automation to keep your workflow smooth, whether you're working locally or on a server.
 
-## Features
+## Core feature
 
-*   **Project Management**: Create multiple projects/workspaces.
-*   **Kanban Board**: Drag-and-drop tasks between custom columns.
-*   **Table View**: A structured list view of all tasks.
-*   **Media Support**: Attach image links or upload images (saved to DB).
-*   **Customization**: Customize column colors and priority settings.
-*   **Database Driven**: Data is stored in a MariaDB database.
+- **Built-in AI Assistant**: Automatically generate task details, split complex tasks, or manage your board via chat.
+- **Strict Privacy**: Full multi-user support with isolated workspaces ensures your data stays yours.
+- **Kanban & Table Views**: Toggle between visual boards and structured tables in a single click.
+- **Fast Global Search**: Find any task instantly with powerful search and filtering across all projects.
+- **Hybrid Support**: Run your database locally while using a public frontend for the best of both worlds.
+- **Rich Task Content**: Full Markdown support and media attachments for detailed documentation.
+- **Easy Portability**: Export and import your data anytime to avoid vendor lock-in.
 
-## Prerequisites
+## Requirements
 
-*   **Node.js**: Version 18.0.0 or higher.
-*   **NPM**: Included with Node.js.
-*   **MariaDB**: Required for data storage.
+To run Koge Kanban smoothly, make sure you have:
+- **Node.js**: Version 20 or higher.
+- **Ollama**: If you want to use the AI features (get it at [ollama.com](https://ollama.com)).
+- **Docker**: For those who prefer running everything in a container.
 
-## Local Installation & Setup
+## Getting started
 
-Follow these steps to run the application on your local machine.
-
-### 1. Clone the Repository
-
+### 1. Clone repo
 ```bash
-git clone https://github.com/dezuhan/koge-kanban.git
-cd koge-kanban
+git clone https://github.com/dezuhan/Koge-Kanban.git
+cd Koge-Kanban
 ```
 
-### 2. Install Dependencies
-
+### 2. Install dependencies
 ```bash
 npm install
 ```
 
-### 3. Setup Database (MariaDB)
-
-1.  Ensure MariaDB is installed and running on your machine.
-2.  Update the database credentials in `server.js` if they differ from the defaults (user: root, no password).
-3.  Start the backend server:
-
+### 3. Setup your environment
+Copy the example file and add your own keys:
 ```bash
-// Database Configuration
-const dbConfig = {
-  host: process.env.DB_HOST || 'localhost', 
-  user: process.env.DB_USER || 'root', 
-  password: process.env.DB_PASSWORD || '', //insert your password mariaDB into ''
-  connectionLimit: 5
-};
+cp .env.example .env
 ```
+*Tip: Make sure to set a strong `JWT_SECRET` in your `.env` file to keep your sessions secure.*
 
-```bash
-node server.js
-```
-
-The server will automatically create the `koge_kanban` database and necessary tables if they don't exist.
-
-### 4. Run the Application
-
-In a new terminal window:
-
+### 4. Let's go!
 ```bash
 npm run dev
 ```
+Open `http://localhost:5173` in your browser and you're ready to roll.
 
-This will start the development server (usually at `http://localhost:5173`). Open this URL in your browser.
+## Docker
 
-**Note**: You must have `node server.js` running for the application to work.
-
-### 5. Building for Production
-
-To build the frontend for production:
-
+### Build your image
 ```bash
-npm run build
+docker build -t dezuhan/koge-kanban:latest .
 ```
 
-You can serve the `dist` folder using a static file server, but you must still keep the Node.js backend running for the API.
-
-## Project Structure
-
-```
-Koge-kanban/
-├── components/       # React UI Components
-├── services/         # Database logic (API adapter)
-├── index.html        # Entry point
-├── index.tsx         # React root
-├── App.tsx           # Main application logic
-├── types.ts          # TypeScript interfaces
-├── vite.config.js    # Vite configuration
-└── package.json      # Dependencies and scripts
-```
-
-# Local Data Gateway without Download Entire Code
-
-This repository contains the lightweight backend server required to run **Koge Kanban** in **Private Hybrid Mode**.
-
-This setup allows you to use the modern Koge Kanban web interface (hosted on Vercel) while keeping **100% of your data stored locally** on your machine via MariaDB. No data is ever sent to our cloud servers.
-
-## Architecture
-
-* **Frontend:** Hosted securely on Vercel [koge-kanban.vercel.app](https://koge-kanban.vercel.app).
-* **Backend:** Runs locally on your machine (`localhost:3000`).
-* **Database:** Local MariaDB/MySQL instance.
-* **Connection:** The browser bridges the secure frontend to your local backend using **Private Network Access**.
-
-## Installation & Setup
-
-You do not need to clone the entire repository. You only need to set up the local server gateway.
-
-### 1. Initialize the Project
-Open your terminal, create a new directory, and initialize the environment:
-
+### Push to Registry (Docker Hub)
+First, make sure you are logged in:
 ```bash
-mkdir koge-local-server
-cd koge-local-server
+docker login
+```
+Then push the image:
+```bash
+docker push dezuhan/koge-kanban:latest
+```
+
+*Tip: You can also use the helper script: `powershell ./scripts/docker-push.ps1`*
+
+### Run with Docker Compose
+```bash
+docker compose up -d
+```
+
+## Hybrid Setup (Frontend-less)
+
+Use the hosted frontend at [demo-koge-kanban.dezuhan.my.id](https://demo-koge-kanban.dezuhan.my.id) while keeping your data private on your local machine.
+
+### 1. Simple Server Setup
+You don't need the whole repo. Just create a folder and get the essential files:
+```bash
+mkdir koge-server; cd koge-server
 npm init -y
 npm pkg set type="module"
-npm install express mariadb cors
+npm install express@4 better-sqlite3 cors dotenv helmet bcryptjs jsonwebtoken
 ```
 
-### 2. Create the Server File
-Create a file named server.js in the directory and paste the following code.
+### 2. Download server.js
+Download only the latest `server.js` from this repository and place it in your folder.
 
-Note: Update the dbConfig object if your database uses a password or a different user than root.
-
-Copy code from **[server.js](https://github.com/dezuhan/Koge-Kanban/blob/main/server.js)** in this repo
-
-## Usage Guide
-
-### 1. Run the server
-
-Run the following command in your terminal:
-
+### 3. Run and Connect
+Set up your `.env` (add your `JWT_SECRET`), then run:
 ```bash
 node server.js
 ```
+Open **[demo-koge-kanban.dezuhan.my.id](https://demo-koge-kanban.dezuhan.my.id)**, go to **Settings > Database Configuration**, and enter your local IP (e.g., `http://localhost:3000`).
 
-Keep this terminal window open.
+## Configuration guide
 
-### 2. Connect via Browser
-Open your preferred browser (Chrome, Edge, or Brave).
+You can tweak how Koge Kanban works by editing the `.env` file:
 
-Navigate to the official frontend: [koge-kanban.vercel.app](https://koge-kanban.vercel.app).
+| Variable | What it does | Default |
+| :--- | :--- | :--- |
+| `PORT` | The port the backend runs on | `3000` |
+| `DB_PATH` | Where your database file is saved | `db/kanban.db` |
+| `JWT_SECRET` | Used to secure your login sessions | *Required* |
+| `ALLOWED_ORIGINS` | Which websites can talk to your backend | `http://localhost:5173` |
+| `OLLAMA_HOST` | Where the AI engine is running | `http://127.0.0.1:11434` |
 
-Important: The browser will verify that a public website is trying to access your local network. You will see a prompt:
+## Setting up the AI (Ollama)
 
-"Allow site to access your local network?"
+Koge Kanban works great with the **Qwen 2.5 3B** model. Once you have Ollama installed, just run:
+```bash
+ollama pull qwen2.5:3b
+```
+The app will automatically use this model to help you manage your tasks. Keep using low parameter model to make it faster (under 8B parameters). AI Feature only works on local (not working on demo-koge-kanban.dezuhan.my.id)
 
-Click Allow.
-
-<img width="753" height="514" alt="image" src="https://github.com/user-attachments/assets/72056d5e-8607-4637-aada-a0150fdf3cfd" />
-
-Refresh the page
-
-### 3. Verification
-Create a new project or move a card. Refresh the page. If your changes persist, the connection is successful!
+---
+Built with passion by [Dezuhan](https://github.com/dezuhan).
